@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Analizador Semántico</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#e8f5e9;
+padding:40px;
+}
+
+.container{
+display:flex;
+gap:30px;
+}
+
+.editor{
+width:40%;
+}
+
+.resultado{
+width:60%;
+}
+
+textarea{
+width:100%;
+height:150px;
+padding:10px;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+background:#2e7d32;
+color:white;
+border:none;
+}
+
+.valido{
+color:green;
+font-weight:bold;
+}
+
+.error{
+color:red;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Analizador Semántico de For</h2>
+
+<div class="container">
+
+<div class="editor">
+
+<form method="POST">
+
+<textarea name="codigo" placeholder="Ejemplo: for(i=0;i<10;i++)"></textarea>
+
+<br>
+
+<button type="submit">Analizar</button>
+
+</form>
+
+</div>
+
+<div class="resultado">
+
+{{if .Codigo}}
+
+<h3>Resultado</h3>
+
+<p><b>Código:</b> {{.Codigo}}</p>
+
+{{if .Valido}}
+<p class="valido">{{.Mensaje}}</p>
+{{else}}
+<p class="error">{{.Mensaje}}</p>
+{{end}}
+
+<h4>Proceso de análisis</h4>
+
+<ul>
+{{range .Proceso}}
+<li>{{.}}</li>
+{{end}}
+</ul>
+
+{{end}}
+
+</div>
+
+</div>
+
+</body>
+</html>
